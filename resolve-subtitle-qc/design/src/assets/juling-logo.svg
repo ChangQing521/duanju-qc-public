@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">剧灵</title>
+  <desc id="desc">由剧本页、画面框和灵光组成的紫青渐变标志</desc>
+  <defs>
+    <linearGradient id="juling-gradient" x1="13" y1="11" x2="53" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A855F7"/>
+      <stop offset="0.5" stop-color="#7C5CFC"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="juling-spark" x1="39" y1="25" x2="52" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F3FF"/>
+      <stop offset="1" stop-color="#C7F9FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- A screenplay page that also reads as a cinematic frame. -->
+  <path d="M17 11H38.5L47 19.5V46.5C47 50.09 44.09 53 40.5 53H17C13.13 53 10 49.87 10 46V18C10 14.13 13.13 11 17 11Z" stroke="url(#juling-gradient)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M38.5 11V19.5H47" stroke="url(#juling-gradient)" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Script lines retain a readable rhythm at small icon sizes. -->
+  <path d="M19 27H29M19 35H27M19 43H24" stroke="url(#juling-gradient)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- The centered sparkle is the '灵' cue and doubles as a play-like focal point. -->
+  <path d="M38.5 25.5L40.69 31.31L46.5 33.5L40.69 35.69L38.5 41.5L36.31 35.69L30.5 33.5L36.31 31.31L38.5 25.5Z" fill="url(#juling-spark)" stroke="url(#juling-gradient)" stroke-width="2" stroke-linejoin="round"/>
+</svg>

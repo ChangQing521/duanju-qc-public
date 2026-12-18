@@ -1,0 +1,14 @@
+.avatar {
+  background: url('./assets/editor-avatar.png') center / cover no-repeat;
+  color: transparent;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.22);
+}
+.thumb {
+  background: url('./assets/project-thumbnail.png') center / cover no-repeat;
+  border: 1px solid rgba(255,255,255,.14);
+}
+.brand > .brand-icon {
+  background: url('./assets/brand-mark.png') center / cover no-repeat;
+  color: transparent;
+}
+.brand > .brand-icon svg { display: none; }

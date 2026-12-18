@@ -1,0 +1,12 @@
+/* Screenshot-derived desktop tracks. Keep the fixed plugin shell stable. */
+@media (min-width: 1600px) {
+  .sidebar { width: 276px; }
+  .workspace { gap: 21px; padding: 0 17px 12px 23px; }
+  .right { width: 349px; }
+}
+
+@media (min-width: 1500px) and (max-width: 1599px) {
+  .sidebar { width: 263px; }
+  .workspace { gap: 18px; padding: 0 16px 12px 21px; }
+  .right { width: 340px; }
+}

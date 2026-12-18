@@ -1,0 +1,10 @@
+.pagehead { display: flex; align-items: center; justify-content: space-between; }
+.page-actions { position: relative; z-index: 1; display: flex; gap: 12px; }
+.page-actions button { display: inline-flex; align-items: center; gap: 8px; height: 45px; padding: 0 17px; border: 1px solid var(--border); border-radius: 8px; background: #111b2b; color: #dce3ee; font: inherit; }
+.page-actions .primary { border: 0; background: linear-gradient(90deg, #4b31b8, #7b43ee); color: white; }
+.page-actions .nav-icon, .task-search .nav-icon { width: 18px; height: 18px; background: none; border-radius: 0; color: currentColor; }
+.page-actions .nav-icon svg, .task-search .nav-icon svg { width: 17px; height: 17px; }
+.task-search { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; width: 280px; }
+
+/* Home owns the top panel content: avoid an empty shared page header. */
+.page:has(.home-top) > .pagehead { display: none; }

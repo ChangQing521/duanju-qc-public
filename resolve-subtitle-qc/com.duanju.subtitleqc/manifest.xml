@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BlackmagicDesign>
+  <Plugin>
+    <Id>com.duanju.subtitleqc</Id>
+    <Name>剧灵</Name>
+    <Version>1.0.0</Version>
+    <Description>扫描当前时间线全部字幕轨，报告超过字数上限的字幕。</Description>
+    <FilePath>main.js</FilePath>
+  </Plugin>
+</BlackmagicDesign>

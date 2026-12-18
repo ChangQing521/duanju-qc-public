@@ -1,0 +1,2 @@
+:where(a,button,input,select):focus-visible{outline:2px solid #b78cff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

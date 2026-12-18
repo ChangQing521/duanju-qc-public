@@ -1,0 +1,3126 @@
+{
+  "clients": {
+    "ipc_handlers": [
+      "qc:api",
+      "qc:asr-current-timeline",
+      "qc:batch-process-timelines",
+      "qc:cancel",
+      "qc:cancel-operation",
+      "qc:download-separated-stem",
+      "qc:download-srt",
+      "qc:download-voice-audio",
+      "qc:export-subtitles",
+      "qc:freeze-tail-clip",
+      "qc:import-corrected-srt",
+      "qc:import-voice-audio",
+      "qc:insert-separated-audio",
+      "qc:jump",
+      "qc:list-subtitle-presets",
+      "qc:list-timelines",
+      "qc:project-init-preflight",
+      "qc:project-init-run",
+      "qc:save-report",
+      "qc:scan",
+      "qc:scan-empty-frames",
+      "qc:scan-one-frame",
+      "qc:scan-subtitle-boundary-repeats",
+      "qc:scan-tail-coverage",
+      "qc:select-output-directory",
+      "qc:submit-vocal-separation",
+      "qc:upload-script",
+      "qc:upload-voice-profile",
+      "qc:window-close",
+      "qc:window-minimize",
+      "qc:window-toggle-maximize"
+    ],
+    "manifest_sha256": "756766983d212c2ed5d0c6c76452f959bfe5a38a2b37a7d22d7227feb17ffc36",
+    "preload_channels": [
+      "qc:api",
+      "qc:asr-current-timeline",
+      "qc:batch-process-timelines",
+      "qc:cancel",
+      "qc:cancel-operation",
+      "qc:download-separated-stem",
+      "qc:download-srt",
+      "qc:download-voice-audio",
+      "qc:export-subtitles",
+      "qc:freeze-tail-clip",
+      "qc:import-corrected-srt",
+      "qc:import-voice-audio",
+      "qc:insert-separated-audio",
+      "qc:jump",
+      "qc:list-subtitle-presets",
+      "qc:list-timelines",
+      "qc:progress",
+      "qc:project-init-preflight",
+      "qc:project-init-run",
+      "qc:save-report",
+      "qc:scan",
+      "qc:scan-empty-frames",
+      "qc:scan-one-frame",
+      "qc:scan-subtitle-boundary-repeats",
+      "qc:scan-tail-coverage",
+      "qc:select-output-directory",
+      "qc:submit-vocal-separation",
+      "qc:upload-script",
+      "qc:upload-voice-profile",
+      "qc:window-close",
+      "qc:window-minimize",
+      "qc:window-toggle-maximize"
+    ],
+    "renderer_channels": [
+      "qc:api",
+      "qc:asr-current-timeline",
+      "qc:batch-process-timelines",
+      "qc:cancel",
+      "qc:cancel-operation",
+      "qc:download-separated-stem",
+      "qc:download-srt",
+      "qc:download-voice-audio",
+      "qc:export-subtitles",
+      "qc:freeze-tail-clip",
+      "qc:import-corrected-srt",
+      "qc:import-voice-audio",
+      "qc:insert-separated-audio",
+      "qc:jump",
+      "qc:list-subtitle-presets",
+      "qc:list-timelines",
+      "qc:project-init-preflight",
+      "qc:project-init-run",
+      "qc:save-report",
+      "qc:scan",
+      "qc:scan-empty-frames",
+      "qc:scan-one-frame",
+      "qc:scan-subtitle-boundary-repeats",
+      "qc:scan-tail-coverage",
+      "qc:select-output-directory",
+      "qc:submit-vocal-separation",
+      "qc:upload-script",
+      "qc:upload-voice-profile",
+      "qc:window-close",
+      "qc:window-minimize",
+      "qc:window-toggle-maximize"
+    ],
+    "web_routes": [
+      "/",
+      "/admin",
+      "/check-subtitle",
+      "/login",
+      "/script-split",
+      "/subtitle",
+      "/video",
+      "/video-to-srt",
+      "/vocal-separation",
+      "/voice-clone"
+    ]
+  },
+  "openapi": {
+    "components": {
+      "schemas": {
+        "BatchCreateUsersPayload": {
+          "properties": {
+            "password": {
+              "title": "Password",
+              "type": "string"
+            },
+            "usernames": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Usernames",
+              "type": "array"
+            }
+          },
+          "required": [
+            "usernames",
+            "password"
+          ],
+          "title": "BatchCreateUsersPayload",
+          "type": "object"
+        },
+        "Body_create_qc_job_api_qc_jobs_post": {
+          "properties": {
+            "check_specs": {
+              "default": true,
+              "title": "Check Specs",
+              "type": "boolean"
+            },
+            "expected_fps": {
+              "default": 24.0,
+              "title": "Expected Fps",
+              "type": "number"
+            },
+            "hotwords": {
+              "default": "",
+              "title": "Hotwords",
+              "type": "string"
+            },
+            "max_chars": {
+              "default": 9,
+              "title": "Max Chars",
+              "type": "integer"
+            },
+            "resolution": {
+              "default": "both",
+              "title": "Resolution",
+              "type": "string"
+            },
+            "script_text": {
+              "default": "",
+              "title": "Script Text",
+              "type": "string"
+            },
+            "srt": {
+              "anyOf": [
+                {
+                  "contentMediaType": "application/octet-stream",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Srt"
+            },
+            "use_ai": {
+              "default": false,
+              "title": "Use Ai",
+              "type": "boolean"
+            },
+            "video": {
+              "anyOf": [
+                {
+                  "contentMediaType": "application/octet-stream",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Video"
+            }
+          },
+          "title": "Body_create_qc_job_api_qc_jobs_post",
+          "type": "object"
+        },
+        "Body_create_srt_batch_api_qc_batches_srt_post": {
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "srt_files": {
+              "items": {
+                "contentMediaType": "application/octet-stream",
+                "type": "string"
+              },
+              "title": "Srt Files",
+              "type": "array"
+            }
+          },
+          "required": [
+            "project_id",
+            "srt_files"
+          ],
+          "title": "Body_create_srt_batch_api_qc_batches_srt_post",
+          "type": "object"
+        },
+        "Body_create_voice_profile_api_voice_clone_profiles_post": {
+          "properties": {
+            "character_name": {
+              "default": "",
+              "title": "Character Name",
+              "type": "string"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "reference_audio": {
+              "contentMediaType": "application/octet-stream",
+              "title": "Reference Audio",
+              "type": "string"
+            }
+          },
+          "required": [
+            "reference_audio",
+            "project_id"
+          ],
+          "title": "Body_create_voice_profile_api_voice_clone_profiles_post",
+          "type": "object"
+        },
+        "Body_preview_srt_batch_api_qc_batches_srt_preview_post": {
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "srt_files": {
+              "items": {
+                "contentMediaType": "application/octet-stream",
+                "type": "string"
+              },
+              "title": "Srt Files",
+              "type": "array"
+            }
+          },
+          "required": [
+            "project_id",
+            "srt_files"
+          ],
+          "title": "Body_preview_srt_batch_api_qc_batches_srt_preview_post",
+          "type": "object"
+        },
+        "Body_separate_vocals_batch_api_separate_vocals_batch_post": {
+          "properties": {
+            "files": {
+              "items": {
+                "contentMediaType": "application/octet-stream",
+                "type": "string"
+              },
+              "title": "Files",
+              "type": "array"
+            },
+            "mode": {
+              "default": "full_split",
+              "title": "Mode",
+              "type": "string"
+            },
+            "model": {
+              "default": "htdemucs",
+              "title": "Model",
+              "type": "string"
+            }
+          },
+          "required": [
+            "files"
+          ],
+          "title": "Body_separate_vocals_batch_api_separate_vocals_batch_post",
+          "type": "object"
+        },
+        "Body_separate_vocals_endpoint_api_separate_vocals_post": {
+          "properties": {
+            "mode": {
+              "default": "full_split",
+              "title": "Mode",
+              "type": "string"
+            },
+            "model": {
+              "default": "htdemucs",
+              "title": "Model",
+              "type": "string"
+            },
+            "video": {
+              "contentMediaType": "application/octet-stream",
+              "title": "Video",
+              "type": "string"
+            }
+          },
+          "required": [
+            "video"
+          ],
+          "title": "Body_separate_vocals_endpoint_api_separate_vocals_post",
+          "type": "object"
+        },
+        "Body_split_script_api_split_script_post": {
+          "properties": {
+            "display_mode": {
+              "default": "portrait",
+              "title": "Display Mode",
+              "type": "string"
+            },
+            "file": {
+              "contentMediaType": "application/octet-stream",
+              "title": "File",
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "title": "Body_split_script_api_split_script_post",
+          "type": "object"
+        },
+        "Body_video_to_srt_endpoint_api_video_to_srt_post": {
+          "properties": {
+            "hotwords": {
+              "default": "",
+              "title": "Hotwords",
+              "type": "string"
+            },
+            "language": {
+              "default": "Chinese",
+              "title": "Language",
+              "type": "string"
+            },
+            "max_chars": {
+              "default": 9,
+              "title": "Max Chars",
+              "type": "integer"
+            },
+            "script_episode_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Script Episode Id"
+            },
+            "script_text": {
+              "default": "",
+              "title": "Script Text",
+              "type": "string"
+            },
+            "timeline_name": {
+              "default": "",
+              "title": "Timeline Name",
+              "type": "string"
+            },
+            "use_ai": {
+              "default": false,
+              "title": "Use Ai",
+              "type": "boolean"
+            },
+            "video": {
+              "contentMediaType": "application/octet-stream",
+              "title": "Video",
+              "type": "string"
+            }
+          },
+          "required": [
+            "video"
+          ],
+          "title": "Body_video_to_srt_endpoint_api_video_to_srt_post",
+          "type": "object"
+        },
+        "CacheCleanupPayload": {
+          "properties": {
+            "include_manual": {
+              "default": false,
+              "title": "Include Manual",
+              "type": "boolean"
+            },
+            "retention_days": {
+              "anyOf": [
+                {
+                  "maximum": 3650.0,
+                  "minimum": 0.0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Retention Days"
+            },
+            "roots": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Roots",
+              "type": "array"
+            }
+          },
+          "title": "CacheCleanupPayload",
+          "type": "object"
+        },
+        "CacheConfigPayload": {
+          "properties": {
+            "enabled": {
+              "default": true,
+              "title": "Enabled",
+              "type": "boolean"
+            },
+            "interval_hours": {
+              "default": 24,
+              "maximum": 720.0,
+              "minimum": 1.0,
+              "title": "Interval Hours",
+              "type": "integer"
+            },
+            "retention_days": {
+              "default": 7,
+              "maximum": 3650.0,
+              "minimum": 0.0,
+              "title": "Retention Days",
+              "type": "integer"
+            },
+            "roots": {
+              "additionalProperties": {
+                "type": "boolean"
+              },
+              "title": "Roots",
+              "type": "object"
+            }
+          },
+          "title": "CacheConfigPayload",
+          "type": "object"
+        },
+        "ChangePasswordPayload": {
+          "properties": {
+            "new_password": {
+              "title": "New Password",
+              "type": "string"
+            },
+            "old_password": {
+              "title": "Old Password",
+              "type": "string"
+            }
+          },
+          "required": [
+            "old_password",
+            "new_password"
+          ],
+          "title": "ChangePasswordPayload",
+          "type": "object"
+        },
+        "DeepSeekSettingsPayload": {
+          "properties": {
+            "api_key": {
+              "default": "",
+              "title": "Api Key",
+              "type": "string"
+            },
+            "base_url": {
+              "default": "https://api.deepseek.com",
+              "title": "Base Url",
+              "type": "string"
+            },
+            "model": {
+              "default": "deepseek-v4-flash",
+              "title": "Model",
+              "type": "string"
+            },
+            "preserve_api_key": {
+              "default": false,
+              "title": "Preserve Api Key",
+              "type": "boolean"
+            }
+          },
+          "title": "DeepSeekSettingsPayload",
+          "type": "object"
+        },
+        "DownloadCorrectedSrtPayload": {
+          "properties": {
+            "job_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Job Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "job_ids"
+          ],
+          "title": "DownloadCorrectedSrtPayload",
+          "type": "object"
+        },
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "title": "Detail",
+              "type": "array"
+            }
+          },
+          "title": "HTTPValidationError",
+          "type": "object"
+        },
+        "LoginPayload": {
+          "properties": {
+            "password": {
+              "title": "Password",
+              "type": "string"
+            },
+            "username": {
+              "title": "Username",
+              "type": "string"
+            }
+          },
+          "required": [
+            "username",
+            "password"
+          ],
+          "title": "LoginPayload",
+          "type": "object"
+        },
+        "RegisterPayload": {
+          "properties": {
+            "password": {
+              "title": "Password",
+              "type": "string"
+            },
+            "username": {
+              "title": "Username",
+              "type": "string"
+            }
+          },
+          "required": [
+            "username",
+            "password"
+          ],
+          "title": "RegisterPayload",
+          "type": "object"
+        },
+        "ResetPasswordPayload": {
+          "properties": {
+            "new_password": {
+              "title": "New Password",
+              "type": "string"
+            }
+          },
+          "required": [
+            "new_password"
+          ],
+          "title": "ResetPasswordPayload",
+          "type": "object"
+        },
+        "RewriteRulePayload": {
+          "properties": {
+            "source": {
+              "default": "",
+              "title": "Source",
+              "type": "string"
+            },
+            "target": {
+              "default": "",
+              "title": "Target",
+              "type": "string"
+            }
+          },
+          "title": "RewriteRulePayload",
+          "type": "object"
+        },
+        "RewriteRulesPayload": {
+          "properties": {
+            "rules": {
+              "default": [],
+              "items": {
+                "$ref": "#/components/schemas/RewriteRulePayload"
+              },
+              "title": "Rules",
+              "type": "array"
+            }
+          },
+          "title": "RewriteRulesPayload",
+          "type": "object"
+        },
+        "ValidationError": {
+          "properties": {
+            "ctx": {
+              "title": "Context",
+              "type": "object"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "title": "Location",
+              "type": "array"
+            },
+            "msg": {
+              "title": "Message",
+              "type": "string"
+            },
+            "type": {
+              "title": "Error Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError",
+          "type": "object"
+        },
+        "VoiceCloneGeneratePayload": {
+          "additionalProperties": false,
+          "properties": {
+            "profile_id": {
+              "title": "Profile Id",
+              "type": "string"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile_id",
+            "text"
+          ],
+          "title": "VoiceCloneGeneratePayload",
+          "type": "object"
+        },
+        "VoiceProfilePayload": {
+          "properties": {
+            "character_name": {
+              "title": "Character Name",
+              "type": "string"
+            },
+            "reference_text": {
+              "title": "Reference Text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "character_name",
+            "reference_text"
+          ],
+          "title": "VoiceProfilePayload",
+          "type": "object"
+        }
+      },
+      "securitySchemes": {}
+    },
+    "paths": {
+      "/": {
+        "get": {
+          "operationId": "index__get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/admin/cache/cleanup": {
+        "post": {
+          "operationId": "cleanup_api_admin_cache_cleanup_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheCleanupPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Cleanup Api Admin Cache Cleanup Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/cache/config": {
+        "get": {
+          "operationId": "get_config_api_admin_cache_config_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Config Api Admin Cache Config Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "put": {
+          "operationId": "put_config_api_admin_cache_config_put",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CacheConfigPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Put Config Api Admin Cache Config Put",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/cache/files": {
+        "get": {
+          "operationId": "get_files_api_admin_cache_files_get",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "root",
+              "required": true,
+              "schema": {
+                "title": "Root",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "page",
+              "required": false,
+              "schema": {
+                "default": 1,
+                "title": "Page",
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "page_size",
+              "required": false,
+              "schema": {
+                "default": 100,
+                "title": "Page Size",
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "prefix",
+              "required": false,
+              "schema": {
+                "default": "",
+                "title": "Prefix",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Files Api Admin Cache Files Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/cache/migrate-modelscope": {
+        "post": {
+          "operationId": "migrate_modelscope_api_admin_cache_migrate_modelscope_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Migrate Modelscope Api Admin Cache Migrate Modelscope Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/admin/cache/summary": {
+        "get": {
+          "operationId": "get_summary_api_admin_cache_summary_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Summary Api Admin Cache Summary Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/admin/config": {
+        "get": {
+          "operationId": "get_admin_config_api_admin_config_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Admin Config Api Admin Config Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "put": {
+          "operationId": "update_admin_config_api_admin_config_put",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Payload",
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Update Admin Config Api Admin Config Put",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/sessions": {
+        "get": {
+          "operationId": "admin_list_sessions_api_admin_sessions_get",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "status",
+              "required": false,
+              "schema": {
+                "default": "all",
+                "title": "Status",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "username",
+              "required": false,
+              "schema": {
+                "default": "",
+                "title": "Username",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "query",
+              "required": false,
+              "schema": {
+                "default": "",
+                "title": "Query",
+                "type": "string"
+              }
+            },
+            {
+              "in": "query",
+              "name": "page",
+              "required": false,
+              "schema": {
+                "default": 1,
+                "title": "Page",
+                "type": "integer"
+              }
+            },
+            {
+              "in": "query",
+              "name": "page_size",
+              "required": false,
+              "schema": {
+                "default": 50,
+                "title": "Page Size",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Admin List Sessions Api Admin Sessions Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/users": {
+        "get": {
+          "operationId": "admin_list_users_api_admin_users_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Admin List Users Api Admin Users Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "post": {
+          "operationId": "admin_create_user_api_admin_users_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Admin Create User Api Admin Users Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/users/batch": {
+        "post": {
+          "operationId": "admin_batch_create_users_api_admin_users_batch_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchCreateUsersPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Admin Batch Create Users Api Admin Users Batch Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/users/{username}": {
+        "delete": {
+          "operationId": "admin_delete_user_api_admin_users__username__delete",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "username",
+              "required": true,
+              "schema": {
+                "title": "Username",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Admin Delete User Api Admin Users  Username  Delete",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/users/{username}/jobs": {
+        "get": {
+          "operationId": "admin_get_user_jobs_api_admin_users__username__jobs_get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "username",
+              "required": true,
+              "schema": {
+                "title": "Username",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Admin Get User Jobs Api Admin Users  Username  Jobs Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/admin/users/{username}/reset-password": {
+        "post": {
+          "operationId": "admin_reset_password_api_admin_users__username__reset_password_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "username",
+              "required": true,
+              "schema": {
+                "title": "Username",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetPasswordPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Admin Reset Password Api Admin Users  Username  Reset Password Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/auth/change-password": {
+        "post": {
+          "operationId": "auth_change_pw_api_auth_change_password_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangePasswordPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Auth Change Pw Api Auth Change Password Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/auth/heartbeat": {
+        "post": {
+          "operationId": "auth_heartbeat_api_auth_heartbeat_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Auth Heartbeat Api Auth Heartbeat Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/auth/login": {
+        "post": {
+          "operationId": "auth_login_api_auth_login_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Auth Login Api Auth Login Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/auth/logout": {
+        "post": {
+          "operationId": "auth_logout_api_auth_logout_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Auth Logout Api Auth Logout Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/auth/me": {
+        "get": {
+          "operationId": "auth_me_api_auth_me_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Auth Me Api Auth Me Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/download-corrected-srt": {
+        "post": {
+          "operationId": "download_selected_corrected_srt_api_download_corrected_srt_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadCorrectedSrtPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/download-episodes": {
+        "post": {
+          "operationId": "download_episodes_api_download_episodes_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Payload",
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/extract-hotwords": {
+        "post": {
+          "operationId": "extract_hotwords_api_extract_hotwords_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/features": {
+        "get": {
+          "operationId": "get_features_api_features_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Get Features Api Features Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/feedback": {
+        "get": {
+          "operationId": "get_feedbacks_api_feedback_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Feedbacks Api Feedback Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "post": {
+          "operationId": "submit_feedback_api_feedback_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/feedback/{feedback_id}/resolve": {
+        "post": {
+          "operationId": "resolve_feedback_api_feedback__feedback_id__resolve_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "feedback_id",
+              "required": true,
+              "schema": {
+                "title": "Feedback Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Resolve Feedback Api Feedback  Feedback Id  Resolve Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/batches/srt": {
+        "post": {
+          "operationId": "create_srt_batch_api_qc_batches_srt_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_create_srt_batch_api_qc_batches_srt_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Create Srt Batch Api Qc Batches Srt Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/batches/srt/preview": {
+        "post": {
+          "operationId": "preview_srt_batch_api_qc_batches_srt_preview_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_preview_srt_batch_api_qc_batches_srt_preview_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Preview Srt Batch Api Qc Batches Srt Preview Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/batches/{batch_id}": {
+        "get": {
+          "operationId": "get_srt_batch_api_qc_batches__batch_id__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "batch_id",
+              "required": true,
+              "schema": {
+                "title": "Batch Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Srt Batch Api Qc Batches  Batch Id  Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/check-subtitle-chars": {
+        "post": {
+          "operationId": "check_subtitle_chars_api_qc_check_subtitle_chars_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/qc/jobs": {
+        "delete": {
+          "operationId": "clear_finished_jobs_api_qc_jobs_delete",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Clear Finished Jobs Api Qc Jobs Delete",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "get": {
+          "operationId": "list_qc_jobs_api_qc_jobs_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response List Qc Jobs Api Qc Jobs Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "post": {
+          "operationId": "create_qc_job_api_qc_jobs_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_create_qc_job_api_qc_jobs_post"
+                }
+              }
+            }
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Create Qc Job Api Qc Jobs Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/jobs/{job_id}": {
+        "delete": {
+          "operationId": "delete_qc_job_api_qc_jobs__job_id__delete",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Delete Qc Job Api Qc Jobs  Job Id  Delete",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        },
+        "get": {
+          "operationId": "get_qc_job_api_qc_jobs__job_id__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Qc Job Api Qc Jobs  Job Id  Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/jobs/{job_id}/cancel": {
+        "post": {
+          "operationId": "cancel_qc_job_api_qc_jobs__job_id__cancel_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Cancel Qc Job Api Qc Jobs  Job Id  Cancel Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/jobs/{job_id}/confirm": {
+        "post": {
+          "operationId": "confirm_qc_job_api_qc_jobs__job_id__confirm_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Payload",
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Confirm Qc Job Api Qc Jobs  Job Id  Confirm Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/jobs/{job_id}/retry": {
+        "post": {
+          "operationId": "retry_qc_job_api_qc_jobs__job_id__retry_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Retry Qc Job Api Qc Jobs  Job Id  Retry Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/jobs/{job_id}/srt": {
+        "get": {
+          "operationId": "get_qc_job_srt_api_qc_jobs__job_id__srt_get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/qc/jobs/{job_id}/video": {
+        "get": {
+          "operationId": "get_qc_job_video_api_qc_jobs__job_id__video_get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/scripts": {
+        "get": {
+          "operationId": "list_scripts_api_scripts_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response List Scripts Api Scripts Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/scripts/episodes/{episode_id}": {
+        "get": {
+          "operationId": "get_script_episode_api_scripts_episodes__episode_id__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "episode_id",
+              "required": true,
+              "schema": {
+                "title": "Episode Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Script Episode Api Scripts Episodes  Episode Id  Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/scripts/pending": {
+        "get": {
+          "operationId": "list_pending_scripts_api_scripts_pending_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response List Pending Scripts Api Scripts Pending Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/scripts/{project_id}": {
+        "delete": {
+          "operationId": "delete_script_api_scripts__project_id__delete",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "title": "Project Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Delete Script Api Scripts  Project Id  Delete",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/scripts/{project_id}/display-mode": {
+        "put": {
+          "operationId": "update_script_display_mode_api_scripts__project_id__display_mode_put",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "title": "Project Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Payload",
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Update Script Display Mode Api Scripts  Project Id  Display Mode Put",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/scripts/{project_id}/episodes": {
+        "get": {
+          "operationId": "list_script_project_episodes_api_scripts__project_id__episodes_get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "title": "Project Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response List Script Project Episodes Api Scripts  Project Id  Episodes Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/scripts/{project_id}/reject": {
+        "post": {
+          "operationId": "reject_script_api_scripts__project_id__reject_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "title": "Project Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Reject Script Api Scripts  Project Id  Reject Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/scripts/{project_id}/review": {
+        "post": {
+          "operationId": "review_script_api_scripts__project_id__review_post",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "title": "Project Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Review Script Api Scripts  Project Id  Review Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/separate-vocals": {
+        "post": {
+          "operationId": "separate_vocals_endpoint_api_separate_vocals_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_separate_vocals_endpoint_api_separate_vocals_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/separate-vocals/batch": {
+        "post": {
+          "operationId": "separate_vocals_batch_api_separate_vocals_batch_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_separate_vocals_batch_api_separate_vocals_batch_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/separate-vocals/download-all/{job_id}": {
+        "get": {
+          "operationId": "download_all_separated_api_separate_vocals_download_all__job_id__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/separate-vocals/download/{job_id}/{stem}": {
+        "get": {
+          "operationId": "download_separated_stem_api_separate_vocals_download__job_id___stem__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "stem",
+              "required": true,
+              "schema": {
+                "title": "Stem",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/separate-vocals/gpu-info": {
+        "get": {
+          "operationId": "get_gpu_info_api_separate_vocals_gpu_info_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/separate-vocals/models": {
+        "get": {
+          "operationId": "list_separation_models_api_separate_vocals_models_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/settings/deepseek": {
+        "get": {
+          "operationId": "get_deepseek_settings_api_settings_deepseek_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Deepseek Settings Api Settings Deepseek Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "put": {
+          "operationId": "put_deepseek_settings_api_settings_deepseek_put",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeepSeekSettingsPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Put Deepseek Settings Api Settings Deepseek Put",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/settings/deepseek/test": {
+        "post": {
+          "operationId": "test_deepseek_settings_api_settings_deepseek_test_post",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Test Deepseek Settings Api Settings Deepseek Test Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/settings/rewrite-rules": {
+        "get": {
+          "operationId": "get_rewrite_rules_api_settings_rewrite_rules_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Rewrite Rules Api Settings Rewrite Rules Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        },
+        "put": {
+          "operationId": "put_rewrite_rules_api_settings_rewrite_rules_put",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewriteRulesPayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Put Rewrite Rules Api Settings Rewrite Rules Put",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/settings/rewrite-rules/export": {
+        "get": {
+          "operationId": "export_rewrite_rules_api_settings_rewrite_rules_export_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Export Rewrite Rules Api Settings Rewrite Rules Export Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/split-script": {
+        "post": {
+          "operationId": "split_script_api_split_script_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_split_script_api_split_script_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/status": {
+        "get": {
+          "operationId": "get_server_status_api_status_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Get Server Status Api Status Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/api/video-to-srt": {
+        "post": {
+          "operationId": "video_to_srt_endpoint_api_video_to_srt_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_video_to_srt_endpoint_api_video_to_srt_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/voice-clone/generate": {
+        "post": {
+          "operationId": "generate_voice_clone_api_voice_clone_generate_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceCloneGeneratePayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Generate Voice Clone Api Voice Clone Generate Post",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/voice-clone/jobs/{job_id}/audio": {
+        "get": {
+          "operationId": "download_voice_clone_audio_api_voice_clone_jobs__job_id__audio_get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "job_id",
+              "required": true,
+              "schema": {
+                "title": "Job Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/voice-clone/profiles": {
+        "get": {
+          "operationId": "list_voice_profiles_api_voice_clone_profiles_get",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "title": "Project Id",
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response List Voice Profiles Api Voice Clone Profiles Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        },
+        "post": {
+          "operationId": "create_voice_profile_api_voice_clone_profiles_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_create_voice_profile_api_voice_clone_profiles_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "202": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/voice-clone/profiles/{profile_id}": {
+        "delete": {
+          "operationId": "delete_voice_profile_api_voice_clone_profiles__profile_id__delete",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "profile_id",
+              "required": true,
+              "schema": {
+                "title": "Profile Id",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Voice Profile Api Voice Clone Profiles  Profile Id  Delete",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        },
+        "put": {
+          "operationId": "update_voice_profile_api_voice_clone_profiles__profile_id__put",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "profile_id",
+              "required": true,
+              "schema": {
+                "title": "Profile Id",
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceProfilePayload"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Update Voice Profile Api Voice Clone Profiles  Profile Id  Put",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      },
+      "/api/voice-clone/status": {
+        "get": {
+          "operationId": "voice_clone_status_api_voice_clone_status_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Voice Clone Status Api Voice Clone Status Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/health": {
+        "get": {
+          "operationId": "health_health_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "title": "Response Health Health Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/health/deep": {
+        "get": {
+          "operationId": "health_deep_health_deep_get",
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "additionalProperties": true,
+                    "title": "Response Health Deep Health Deep Get",
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "Successful Response"
+            }
+          }
+        }
+      },
+      "/{full_path}": {
+        "get": {
+          "operationId": "spa_catch_all__full_path__get",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "full_path",
+              "required": true,
+              "schema": {
+                "title": "Full Path",
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              },
+              "description": "Successful Response"
+            },
+            "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              },
+              "description": "Validation Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

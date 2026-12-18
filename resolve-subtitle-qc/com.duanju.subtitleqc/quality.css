@@ -1,0 +1,32 @@
+/* Dense quality-control pages.  These rules only restyle existing markup. */
+.view:has(#subtitle-settings), .view:has(#picture-qc-controls) {
+  display: grid;
+  grid-template-columns: minmax(300px, .72fr) minmax(0, 1.6fr);
+  gap: 16px;
+  align-items: start;
+}
+.view:has(#subtitle-settings) .view-heading,
+.view:has(#picture-qc-controls) #picture-qc-controls { grid-column: 1 / -1; margin-bottom: 0; }
+.view:has(#subtitle-settings) .qc-timeline-picker,
+.view:has(#picture-qc-controls) .qc-timeline-picker { grid-column: 1; grid-row: 2; }
+.view:has(#subtitle-settings) .module-grid,
+.view:has(#picture-qc-controls) .module-grid { grid-column: 1; grid-row: 3; grid-template-columns: 1fr; gap: 8px; }
+.view:has(#subtitle-settings) .module,
+.view:has(#picture-qc-controls) .module { min-height: 98px; padding: 14px; }
+.view:has(#subtitle-settings) .module h3,
+.view:has(#picture-qc-controls) .module h3 { margin: 9px 0 4px; }
+.view:has(#subtitle-settings) .module p,
+.view:has(#picture-qc-controls) .module p { display: none; }
+.view:has(#subtitle-settings) #subtitle-settings { grid-column: 1; grid-row: 4; margin: 0; display: grid; gap: 10px; }
+.view:has(#subtitle-settings) .report,
+.view:has(#picture-qc-controls) .report { grid-column: 2; grid-row: 2 / span 4; margin: 0; min-height: calc(100vh - 132px); }
+.view:has(#subtitle-settings) .table-wrap,
+.view:has(#picture-qc-controls) .table-wrap { max-height: calc(100vh - 410px); }
+
+@media (max-width: 1180px) {
+  .view:has(#subtitle-settings), .view:has(#picture-qc-controls) { display: block; }
+  .view:has(#subtitle-settings) .panel, .view:has(#picture-qc-controls) .panel,
+  .view:has(#subtitle-settings) .module-grid, .view:has(#picture-qc-controls) .module-grid,
+  .view:has(#subtitle-settings) #subtitle-settings, .view:has(#picture-qc-controls) #picture-qc-controls { margin-top: 14px; }
+  .view:has(#subtitle-settings) .report, .view:has(#picture-qc-controls) .report { min-height: auto; }
+}

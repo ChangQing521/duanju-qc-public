@@ -1,0 +1,7 @@
+.ico svg { width: 21px; height: 21px; stroke: currentColor; }
+.brand > .brand-icon { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(145deg, #28486b, #172b42); color: #8d71ff; }
+.brand-icon svg { width: 25px; height: 25px; }
+.shortcuts .ico svg { width: 14px; height: 14px; }
+.navitem .nav-icon { width: 18px; height: 18px; border-radius: 0; padding: 0; background: none; color: currentColor; }
+.navitem .nav-icon svg { width: 17px; height: 17px; }
+.form input { width: 100%; min-width: 0; }

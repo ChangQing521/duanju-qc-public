@@ -1,0 +1,2 @@
+.table-footer button { min-width:28px; height:28px; margin:0 2px; border:1px solid var(--border); border-radius:5px; background:#101928; color:#b9c1ce; }
+.table-footer button.current { background:#3d2b99; color:white; border-color:#7a56ed; }

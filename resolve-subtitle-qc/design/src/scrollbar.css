@@ -1,0 +1,3 @@
+/* Reference captures do not expose desktop scrollbars inside the fixed app shell. */
+.page { scrollbar-width: none; }
+.page::-webkit-scrollbar { display: none; }
