@@ -11,6 +11,17 @@
   </p>
 </div>
 
+<p align="center">
+  <a href="docs/screenshots/web-subtitle-check.png"><img src="docs/screenshots/web-subtitle-check.png" alt="Web 工作台按集标记超长字幕和人名、地名等热词错误" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="docs/screenshots/resolve-batch-asr.png"><img src="docs/screenshots/resolve-batch-asr.png" alt="在 Resolve 插件中为多条时间线配置批量字幕转写" width="49%"></a>
+  <a href="docs/screenshots/resolve-picture-qc.png"><img src="docs/screenshots/resolve-picture-qc.png" alt="画面质检报告列出单帧片段及所在时间线" width="49%"></a>
+</p>
+
+<p align="center"><em>上图是批量字幕检查，下方是达芬奇插件的自动上字幕和画面质检界面。截图中的剧集、时间线和检查结果均为演示数据。</em></p>
+
 ## 项目简介
 
 一部短剧有几十条时间线。逐集检查时，超长字幕、写错的角色名和片尾空画面都容易漏掉。剧灵把这些检查分成两步。先在 Web 工作台按集匹配剧本与字幕，复核错字和断句，再从 DaVinci Resolve Studio 插件的报告双击跳转到对应时间线，直接核对画面。
@@ -34,8 +45,8 @@
 ### 1. 安装依赖
 
 ~~~powershell
-git clone https://github.com/ChangQing521/duanju-qc-public.git
-Set-Location duanju-qc-public
+git clone https://github.com/ChangQing521/duanju-qc.git
+Set-Location duanju-qc
 powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ~~~
 
